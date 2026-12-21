@@ -2,9 +2,9 @@
 
 REST API for **GridWatch GH**, a community power-outage log and backup planner for Ghanaian households, students and small businesses. Built with Node.js, Express and PostgreSQL.
 
-- **Frontend repo:** https://github.com/YOUR-USERNAME/gridwatch-frontend
-- **Frontend (GitHub Pages):** https://YOUR-USERNAME.github.io/gridwatch-frontend/
-- **Backend (Render):** https://YOUR-BACKEND.onrender.com  (health check: `/api/health`)
+- **Frontend repo:** https://github.com/acquaahj-dev/gridwatch-frontend
+- **Frontend (GitHub Pages):** https://acquaahj-dev.github.io/gridwatch-frontend/
+- **Backend (Render):** https://gridwatch-backend.onrender.com  (health check: `/api/health`)
 
 > Render's free tier sleeps when idle, so the first request can take up to a minute.
 
@@ -63,7 +63,7 @@ Tables: `users`, `reports`, `confirmations` (composite PK = one per user per rep
 ## Run locally
 Requirements: Node 18+, PostgreSQL 13+.
 ```bash
-git clone https://github.com/YOUR-USERNAME/gridwatch-backend.git
+git clone https://github.com/acquaahj-dev/gridwatch-backend.git
 cd gridwatch-backend
 npm install
 createdb gridwatch                 # or create the database in pgAdmin
@@ -77,8 +77,8 @@ Then run the frontend (see its README) and open it on `http://localhost:5500` (t
 1. Push this repo to GitHub.
 2. Render → **New → PostgreSQL** (free). Copy the *Internal Database URL*.
 3. Render → **New → Web Service** → pick this repo. Build: `npm install`. Start: `npm run db:init && npm start`.
-4. Environment variables: `DATABASE_URL` (from step 2), `DB_SSL=true`, `JWT_SECRET` (long random string), `CORS_ORIGINS=https://YOUR-USERNAME.github.io`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
-5. Open `https://YOUR-BACKEND.onrender.com/api/health`; it should return `{"status":"ok"}`.
+4. Environment variables: `DATABASE_URL` (from step 2), `DB_SSL=true`, `JWT_SECRET` (long random string), `CORS_ORIGINS=https://acquaahj-dev.github.io`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
+5. Open `https://gridwatch-backend.onrender.com/api/health`; it should return `{"status":"ok"}`.
 (`render.yaml` automates steps 2–4 if you prefer a Blueprint. Check Render's current free-tier limits for databases.)
 
 ## Security notes
