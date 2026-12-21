@@ -22,6 +22,7 @@ People in Ghana lose power ("dumsor"), get low voltage, and spend heavily on fue
 | Admin | admin@gridwatch.gh | Admin@12345 |
 
 (The admin email/password come from the `ADMIN_EMAIL` / `ADMIN_PASSWORD` environment variables. Anyone who registers through the app is always a normal user; the role cannot be set from the client.)
+**Testing confirmations:** you can only confirm reports from the last 24 hours in your own city or suburb, and not your own. Log in as `testuser@example.com` and post a new report, then log in as the admin (both accounts are set to Accra) and click **Confirm** on it.
 
 ## Feature checklist
 | # | Requirement | Status |
