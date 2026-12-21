@@ -93,4 +93,4 @@ Passwords hashed with bcrypt · JWT (7-day expiry) · parameterised SQL everywhe
 | Claude (Anthropic) | Frontend layout/CSS, vanilla-JS views, filter logic | _e.g. tested on my phone, adjusted colours, changed Y_ |
 | Claude (Anthropic) | Debugging the multi-filter search query | _e.g. reproduced the bug, confirmed the fix with several filter combinations_ |
 
-**Personal reflection (write 2–3 sentences yourself):** _Describe one bug or design choice you resolved or can fully explain. Example topics from this build: the area filter that crashed because only the first `?` placeholder was replaced with `$n`; why the admin role is read from the JWT and never from the request body; or why confirmations use a composite primary key._
+**Personal reflection (write 2–3 sentences yourself):** Two setup problems taught me how environments differ. A database connection failed with ECONNRESET until I set DB_SSL=true, because Render's hosted database requires encrypted connections, and my feed showed "Cannot reach the server" until I freed port 5500, because the backend's CORS setting only allows exact origins, port included.
