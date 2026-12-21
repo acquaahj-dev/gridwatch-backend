@@ -5,7 +5,11 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 
 if (!process.env.JWT_SECRET || !process.env.DATABASE_URL) {
-  console.error('Missing JWT_SECRET or DATABASE_URL. Copy .env.example to .env and fill it in.');
+  console.error('JWT_SECRET present:', !!process.env.JWT_SECRET);
+  console.error('DATABASE_URL present:', !!process.env.DATABASE_URL);
+  console.error('Related keys seen:', JSON.stringify(
+    Object.keys(process.env).filter((k) => /JWT|DATABASE|DB_|CORS|ADMIN/i.test(k))
+  ));
   process.exit(1);
 }
 
