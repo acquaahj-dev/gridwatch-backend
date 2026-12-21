@@ -145,17 +145,29 @@ router.delete('/:id', requireAuth, async (req, res) => {
 router.post('/:id/confirm', requireAuth, async (req, res) => {
   try {
     const id = parseInt(req.params.id);
-    const r = await db.query('SELECT user_id FROM reports WHERE id=$1', [id]);
-    if (!r.rows[0]) return res.status(404).json({ error: 'Report not found.' });
-    if (r.rows[0].user_id === req.user.id) return res.status(400).json({ error: "You can't confirm your own report." });
+    const r = await db.query('SELECT user_id, city, area, created_at FROM reports WHERE id=$1', [id]);
+    const rep = r.rows[0];
+    if (!rep) return res.status(404).json({ error: 'Report not found.' });
+    if (rep.user_id === req.user.id) return res.status(400).json({ error: "You can't confirm your own report." });
 
-    const del = await db.query('DELETE FROM confirmations WHERE report_id=$1 AND user_id=$2', [id, req.user.id]);
-    if (del.rowCount === 0) {
-      await db.query('INSERT INTO confirmations (report_id,user_id) VALUES ($1,$2)', [id, req.user.id]);
+    const already = await db.query('SELECT 1 FROM confirmations WHERE report_id=$1 AND user_id=$2', [id, req.user.id]);
+
+    // Un-confirming is always allowed. New confirmations must be recent and in the user's area.
+    if (!already.rowCount) {
+      const ageHours = (Date.now() - new Date(rep.created_at)) / 3600000;
+      if (ageHours > 24) return res.status(400).json({ error: 'Only reports from the last 24 hours can be confirmed.' });
+      const me = (await db.query('SELECT city, neighborhood FROM users WHERE id=$1', [req.user.id])).rows[0];
+      const norm = (s) => (s || '').trim().toLowerCase();
+      const sameArea = norm(me.neighborhood) && norm(me.neighborhood) === norm(rep.area);
+      const sameCity = norm(me.city) && norm(me.city) === norm(rep.city);
+      if (!sameArea && !sameCity)
+        return res.status(403).json({ error: 'You can only confirm reports in your own area. Set your city or suburb in your profile.' });
     }
+
+    if (already.rowCount) await db.query('DELETE FROM confirmations WHERE report_id=$1 AND user_id=$2', [id, req.user.id]);
+    else await db.query('INSERT INTO confirmations (report_id,user_id) VALUES ($1,$2)', [id, req.user.id]);
+
     const out = await db.query(`${BASE} WHERE r.id = $2`, [req.user.id, id]);
     res.json({ report: out.rows[0] });
   } catch (e) { console.error(e); res.status(500).json({ error: 'Could not update confirmation.' }); }
 });
-
-module.exports = router;
