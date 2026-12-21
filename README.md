@@ -4,7 +4,7 @@ REST API for **GridWatch GH**, a community power-outage log and backup planner f
 
 - **Frontend repo:** https://github.com/acquaahj-dev/gridwatch-frontend
 - **Frontend (GitHub Pages):** https://acquaahj-dev.github.io/gridwatch-frontend/
-- **Backend (Render):** https://gridwatch-backend.onrender.com  (health check: `/api/health`)
+- **Backend (Render):** https://gridwatch-backend-1.onrender.com  (health check: `/api/health`)
 
 > Render's free tier sleeps when idle, so the first request can take up to a minute.
 
